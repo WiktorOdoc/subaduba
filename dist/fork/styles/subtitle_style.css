@@ -11,10 +11,12 @@
   font-size: calc(var(--subaduba-base-size, 3vw) * var(--subaduba-font-scale)) !important;
   font-weight: var(--subaduba-font-weight) !important;
   /*
-   * page_script.js sets either "top: 10vh" or "bottom: 20vh", and only the margin on
-   * that side has an effect. So the offset is mirrored when switching between them.
+   * Either "top: 10vh" or "bottom: 20vh", like in page_script.js. Only the margin on
+   * that side has an effect, so the offset is mirrored when switching between them.
    * The minimums are where the subtitles reach the edge of the screen.
    */
+  top: var(--subaduba-top) !important;
+  bottom: var(--subaduba-bottom) !important;
   margin-top: max(var(--subaduba-offset-y), -10vh) !important;
   margin-bottom: max(var(--subaduba-offset-y), -20vh) !important;
 }
@@ -32,4 +34,9 @@
 #subadub-toggle-display {
   width: auto !important;
   min-width: 8em;
+}
+
+/* Replaced by a checkbox on the settings page */
+#subadub-subs-position {
+  display: none !important;
 }

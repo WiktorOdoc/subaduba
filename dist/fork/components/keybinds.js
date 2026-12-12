@@ -3,13 +3,14 @@
 
 (function initializeKeybinds() {
   const TOGGLE_BUTTON_ID = 'subadub-toggle-display';
+  const DOWNLOAD_BUTTON_ID = 'subadub-download';
 
   // Each action returns false if there's nothing to do it with, e.g. when no video is open
   const ACTIONS = {
     toggleSubs: () => clickButton(TOGGLE_BUTTON_ID),
     copySubs: copySubs,
-    togglePosition: () => clickButton('subadub-subs-position'),
-    downloadSubs: () => clickButton('subadub-download'),
+    togglePosition: togglePosition,
+    downloadSubs: () => clickButton(DOWNLOAD_BUTTON_ID),
   };
 
   let keybinds = DEFAULT_KEYBINDS;
@@ -34,6 +35,15 @@
     return true;
   }
 
+  function togglePosition() {
+    if (!document.getElementById(TOGGLE_BUTTON_ID)) {
+      return false;
+    }
+    // content_script.js applies the change once it's saved
+    loadSubtitleSettings().then(settings => saveSubtitleSettings({ ...settings, atTop: !settings.atTop }));
+    return true;
+  }
+
   function isTextField(elem) {
     return elem instanceof HTMLElement && (elem.isContentEditable || elem.matches('input, textarea'));
   }
@@ -55,23 +65,25 @@
     }
   }, true);
 
-  // page_script.js always writes "[S]" on this button
-  function updateToggleButton() {
-    const buttonElem = document.getElementById(TOGGLE_BUTTON_ID);
-    if (!buttonElem) {
-      return;
-    }
-    const keybind = keybinds.toggleSubs;
-    const name = buttonElem.textContent.replace(/ \[.*\]$/, '');
-    const text = keybind ? `${name} [${formatKeybind(keybind)}]` : name;
-    if (buttonElem.textContent !== text) {
-      buttonElem.textContent = text;
+  // Shows the keys on the buttons. page_script.js always writes "[S]" on the first one.
+  function updateButtonLabels() {
+    for (const [id, action] of [[TOGGLE_BUTTON_ID, 'toggleSubs'], [DOWNLOAD_BUTTON_ID, 'downloadSubs']]) {
+      const buttonElem = document.getElementById(id);
+      if (!buttonElem) {
+        continue;
+      }
+      const keybind = keybinds[action];
+      const name = buttonElem.textContent.replace(/ \[.*\]$/, '');
+      const text = keybind ? `${name} [${formatKeybind(keybind)}]` : name;
+      if (buttonElem.textContent !== text) {
+        buttonElem.textContent = text;
+      }
     }
   }
 
   async function refreshKeybinds() {
     keybinds = await loadKeybinds();
-    updateToggleButton();
+    updateButtonLabels();
   }
 
   refreshKeybinds();
@@ -80,5 +92,5 @@
       refreshKeybinds();
     }
   });
-  new MutationObserver(updateToggleButton).observe(document, { childList: true, subtree: true });
+  new MutationObserver(updateButtonLabels).observe(document, { childList: true, subtree: true });
 })();

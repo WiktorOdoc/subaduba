@@ -60,4 +60,11 @@ document.getElementById('reset-subtitles').addEventListener('click', () => {
   saveSubtitleSettings(DEFAULT_SUBTITLE_SETTINGS);
 });
 
+// The position can also be changed with a key on Netflix, while this page is open in a tab
+chrome.storage.onChanged.addListener((changes, areaName) => {
+  if (areaName === 'local' && changes[SUBTITLE_SETTINGS_KEY]?.newValue) {
+    form.elements.atTop.checked = changes[SUBTITLE_SETTINGS_KEY].newValue.atTop;
+  }
+});
+
 loadSubtitleSettings().then(showSettings);

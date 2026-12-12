@@ -17,6 +17,7 @@ const DEFAULT_SUBTITLE_SETTINGS = {
   outlineColor: '#000000',
   backgroundColor: '#000000',
   backgroundOpacity: 80, // percent
+  atTop: false,
   // Percent of the screen, from the original position
   offsetX: 0, // positive is to the right
   offsetY: 0, // positive is towards the middle: up from the bottom, or down from the top
@@ -63,6 +64,8 @@ function applySubtitleSettings(settings) {
     '--subaduba-font-weight': settings.bold ? 'bold' : 'inherit',
     '--subaduba-text-color': settings.textColor,
     '--subaduba-background': getBackgroundCss(settings),
+    '--subaduba-top': settings.atTop ? '10vh' : 'auto',
+    '--subaduba-bottom': settings.atTop ? 'auto' : '20vh',
     '--subaduba-offset-x': settings.offsetX + 'vw',
     '--subaduba-offset-y': settings.offsetY + 'vh',
   };

@@ -11,7 +11,7 @@ Fork of [Subadub](https://github.com/rsimmons/subadub) Extension with extra feat
   - font (including Japanese Gothic/Mincho presets, or any font installed on your computer), size, color and bold
   - text outline thickness, corners (round or sharp), blur and color
   - background color and opacity
-  - position, as a horizontal and vertical shift. The vertical one is mirrored when you move the subtitles to the top.
+  - position: at the bottom or top, with a horizontal and vertical shift. The vertical one is mirrored when the subtitles are at the top. (This replaces the original's on-screen button.)
 - Change the keys, in the **Keybinds** tab of the settings:
   - show/hide subtitles (`H` by default, instead of `S`, which is also Netflix's key for skipping the intro)
   - copy the current subtitles (`C` by default)
@@ -64,7 +64,7 @@ First run `git pull`, or download the code again and replace the old folder. The
 - **Chrome**: click the reload button for Subaduba in `chrome://extensions`
 - **Firefox**: make sure `version` in `dist/manifest.json` is higher than in your last upload, and create a new `subadub.zip`. Upload it as a new version of your add-on in the Developer Hub, then install the new `.xpi` file over the old one. Your settings are kept.
 
-Reload any open Netflix tabs afterwards.
+**Reload** any open Netflix tabs afterwards.
 
 ### Install the original version from the Chrome / Firefox stores
 - [Subadub for Google Chrome](https://chrome.google.com/webstore/detail/subadub/jamiekdimmhnnemaaimmdahnahfmfdfk)
