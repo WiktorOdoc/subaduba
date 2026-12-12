@@ -55,7 +55,7 @@
 
   function setTargetColor(hex) {
     targetInput.value = hex;
-    targetInput.dispatchEvent(new Event('input', { bubbles: true })); // popup.js saves it
+    targetInput.dispatchEvent(new Event('input', { bubbles: true })); // subtitle_editor.js saves it
   }
 
   function handleHsvChange() {

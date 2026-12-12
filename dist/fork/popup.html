@@ -4,95 +4,146 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Subaduba settings</title>
-  <link rel="stylesheet" href="subtitle_style.css">
-  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="styles/subtitle_style.css">
+  <link rel="stylesheet" href="styles/popup.css">
 </head>
 <body>
-  <h1>Subtitle style</h1>
+  <header>
+    <div role="tablist" aria-label="Settings">
+      <button type="button" role="tab" id="tab-subtitles" aria-controls="panel-subtitles">Subtitles</button>
+      <button type="button" role="tab" id="tab-keybinds" aria-controls="panel-keybinds">Keybinds</button>
+    </div>
+    <button type="button" id="open-tab">Open in a tab</button>
+  </header>
 
-  <div class="preview" aria-label="Preview">
-    <div id="subadub-custom-subs"><div>字幕 Subtitle</div></div>
+  <div id="panel-subtitles" role="tabpanel" aria-labelledby="tab-subtitles">
+    <div class="preview" aria-label="Preview">
+      <div id="subadub-custom-subs"><div>字幕 Subtitle</div></div>
+    </div>
+
+    <form id="subtitle-settings">
+      <fieldset>
+        <legend>Text</legend>
+        <label class="row">
+          <span>Font</span>
+          <select name="fontFamily">
+            <option value="">Netflix default</option>
+            <option value="sans-serif">Sans-serif</option>
+            <option value="serif">Serif</option>
+            <option value="monospace">Monospace</option>
+            <option value="japanese-gothic">Japanese Gothic (ゴシック)</option>
+            <option value="japanese-mincho">Japanese Mincho (明朝)</option>
+            <option value="custom">Other installed font…</option>
+          </select>
+        </label>
+        <label class="row" id="custom-font-row" hidden>
+          <span>Font name</span>
+          <input type="text" name="customFont" placeholder="e.g. Klee One" spellcheck="false">
+        </label>
+        <label class="row">
+          <span>Size</span>
+          <input type="range" name="fontSize" min="50" max="250" step="5">
+          <output data-for="fontSize"></output>
+        </label>
+        <div class="pair">
+          <label class="row">
+            <span>Color</span>
+            <input type="color" name="textColor">
+          </label>
+          <label class="row">
+            <span>Bold</span>
+            <input type="checkbox" name="bold">
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Outline</legend>
+        <label class="row">
+          <span>Thickness</span>
+          <input type="range" name="outlineWidth" min="0" max="10" step="1">
+          <output data-for="outlineWidth"></output>
+        </label>
+        <label class="row">
+          <span>Blur</span>
+          <input type="range" name="outlineBlur" min="0" max="10" step="1">
+          <output data-for="outlineBlur"></output>
+        </label>
+        <div class="pair">
+          <label class="row">
+            <span>Color</span>
+            <input type="color" name="outlineColor">
+          </label>
+          <label class="row">
+            <span>Corners</span>
+            <select name="outlineShape">
+              <option value="round">Round</option>
+              <option value="square">Sharp</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Background</legend>
+        <label class="row">
+          <span>Opacity</span>
+          <input type="range" name="backgroundOpacity" min="0" max="100" step="5">
+          <output data-for="backgroundOpacity"></output>
+        </label>
+        <label class="row">
+          <span>Color</span>
+          <input type="color" name="backgroundColor">
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Position</legend>
+        <label class="row" title="Long lines stop at the edge of the screen">
+          <span>Horizontal</span>
+          <input type="range" name="offsetX" min="-50" max="50" step="1">
+          <output data-for="offsetX"></output>
+        </label>
+        <label class="row" title="Higher is closer to the middle. Reversed when the subtitles are at the top.">
+          <span>Vertical</span>
+          <input type="range" name="offsetY" min="-20" max="60" step="1">
+          <output data-for="offsetY"></output>
+        </label>
+      </fieldset>
+
+      <button type="button" class="reset" id="reset-subtitles">Reset to defaults</button>
+    </form>
   </div>
 
-  <form id="settings">
+  <div id="panel-keybinds" role="tabpanel" aria-labelledby="tab-keybinds" hidden>
     <fieldset>
-      <legend>Text</legend>
-      <label class="row">
-        <span>Font</span>
-        <select name="fontFamily">
-          <option value="">Netflix default</option>
-          <option value="sans-serif">Sans-serif</option>
-          <option value="serif">Serif</option>
-          <option value="monospace">Monospace</option>
-          <option value="japanese-gothic">Japanese Gothic (ゴシック)</option>
-          <option value="japanese-mincho">Japanese Mincho (明朝)</option>
-          <option value="custom">Other installed font…</option>
-        </select>
-      </label>
-      <label class="row" id="custom-font-row" hidden>
-        <span>Font name</span>
-        <input type="text" name="customFont" placeholder="e.g. Klee One" spellcheck="false">
-      </label>
-      <label class="row">
-        <span>Size</span>
-        <input type="range" name="fontSize" min="50" max="250" step="5">
-        <output data-for="fontSize"></output>
-      </label>
-      <label class="row">
-        <span>Color</span>
-        <input type="color" name="textColor">
-      </label>
-      <label class="row">
-        <span>Bold</span>
-        <input type="checkbox" name="bold">
-      </label>
+      <legend>While watching</legend>
+      <div class="row" data-keybind="toggleSubs">
+        <span>Show/hide subtitles</span>
+        <button type="button" class="record"></button>
+        <button type="button" class="clear" title="Remove" aria-label="Remove key: Show/hide subtitles">✕</button>
+      </div>
+      <div class="row" data-keybind="copySubs">
+        <span>Copy subtitles</span>
+        <button type="button" class="record"></button>
+        <button type="button" class="clear" title="Remove" aria-label="Remove key: Copy subtitles">✕</button>
+      </div>
+      <div class="row" data-keybind="togglePosition">
+        <span>Move to top/bottom</span>
+        <button type="button" class="record"></button>
+        <button type="button" class="clear" title="Remove" aria-label="Remove key: Move to top/bottom">✕</button>
+      </div>
+      <div class="row" data-keybind="downloadSubs">
+        <span>Download SRT</span>
+        <button type="button" class="record"></button>
+        <button type="button" class="clear" title="Remove" aria-label="Remove key: Download SRT">✕</button>
+      </div>
     </fieldset>
+    <p class="hint">Click a key to change it. If Netflix uses the same key, only Subaduba will react to it.</p>
+    <button type="button" class="reset" id="reset-keybinds">Reset to defaults</button>
+  </div>
 
-    <fieldset>
-      <legend>Outline</legend>
-      <label class="row">
-        <span>Thickness</span>
-        <input type="range" name="outlineWidth" min="0" max="10" step="1">
-        <output data-for="outlineWidth"></output>
-      </label>
-      <label class="row">
-        <span>Corners</span>
-        <select name="outlineShape">
-          <option value="round">Round</option>
-          <option value="square">Sharp</option>
-        </select>
-      </label>
-      <label class="row">
-        <span>Blur</span>
-        <input type="range" name="outlineBlur" min="0" max="10" step="1">
-        <output data-for="outlineBlur"></output>
-      </label>
-      <label class="row">
-        <span>Color</span>
-        <input type="color" name="outlineColor">
-      </label>
-    </fieldset>
-
-    <fieldset>
-      <legend>Background</legend>
-      <label class="row">
-        <span>Opacity</span>
-        <input type="range" name="backgroundOpacity" min="0" max="100" step="5">
-        <output data-for="backgroundOpacity"></output>
-      </label>
-      <label class="row">
-        <span>Color</span>
-        <input type="color" name="backgroundColor">
-      </label>
-    </fieldset>
-
-    <div class="actions">
-      <button type="button" id="reset">Reset to defaults</button>
-      <button type="button" id="open-tab">Open in a tab</button>
-    </div>
-  </form>
-
-  <!-- Only used in Firefox, see color_picker.js -->
+  <!-- Only used in Firefox, see components/color_picker.js -->
   <div id="color-picker" popover="manual">
     <div id="color-area" tabindex="0" role="application" aria-label="Saturation and brightness, use the arrow keys">
       <div id="color-marker"></div>
@@ -101,9 +152,12 @@
     <input type="text" id="color-hex" maxlength="7" spellcheck="false" aria-label="Hex color">
   </div>
 
-  <script src="subtitle_outline.js"></script>
-  <script src="subtitle_settings.js"></script>
+  <script src="components/subtitle_outline.js"></script>
+  <script src="components/subtitle_settings.js"></script>
+  <script src="components/subtitle_editor.js"></script>
+  <script src="components/color_picker.js"></script>
+  <script src="components/keybind_settings.js"></script>
+  <script src="components/keybind_editor.js"></script>
   <script src="popup.js"></script>
-  <script src="color_picker.js"></script>
 </body>
 </html>

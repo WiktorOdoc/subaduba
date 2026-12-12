@@ -11,9 +11,28 @@ body {
   font: 14px/1.4 system-ui, sans-serif;
 }
 
-h1 {
-  margin: 0 0 10px;
-  font-size: 16px;
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #8886;
+}
+
+[role="tab"] {
+  margin-bottom: -1px; /* covers the header's line */
+  padding: 4px 10px 6px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+[role="tab"][aria-selected="true"] {
+  border-bottom-color: #d6124a; /* from the icon */
+  font-weight: 600;
 }
 
 [hidden] {
@@ -24,7 +43,7 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 90px;
+  height: 80px;
   overflow: hidden;
   border-radius: 6px;
   /* Light to dark, to show how readable the subtitles are on different scenes */
@@ -35,17 +54,19 @@ h1 {
 #subadub-custom-subs {
   text-align: center;
   line-height: normal;
+  margin: 0 !important; /* the preview doesn't show the position */
 }
 
 #subadub-custom-subs > div {
   width: fit-content;
   padding: 0.2em 0.3em;
   white-space: pre;
+  translate: none;
 }
 
 fieldset {
   margin: 8px 0 0;
-  padding: 4px 10px;
+  padding: 2px 10px;
   border: 1px solid #8886;
   border-radius: 6px;
 }
@@ -63,7 +84,8 @@ legend {
 }
 
 .row > span {
-  flex: 0 0 76px;
+  flex: none;
+  width: 76px;
 }
 
 .row select,
@@ -73,15 +95,60 @@ legend {
   min-width: 0;
 }
 
+.row input[type="color"] {
+  flex: none;
+  box-sizing: border-box;
+  width: 50px;
+  height: 23px;
+  padding: 2px;
+}
+
+.pair {
+  display: flex;
+  gap: 16px;
+}
+
+.pair .row:first-child {
+  flex: none;
+}
+
+.pair .row:last-child {
+  flex: 1;
+}
+
+.pair .row:last-child > span {
+  width: auto;
+}
+
 .row output {
   flex: 0 0 42px;
   text-align: right;
 }
 
-.actions {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 12px;
+.reset {
+  margin-top: 10px;
+}
+
+[data-keybind] {
+  min-height: 34px;
+}
+
+[data-keybind] > span {
+  flex: 1;
+}
+
+.record {
+  min-width: 110px;
+}
+
+.recording {
+  outline: 2px solid #d6124a;
+}
+
+.hint {
+  margin: 10px 0 0;
+  font-size: 12px;
+  opacity: 0.8;
 }
 
 #color-picker {

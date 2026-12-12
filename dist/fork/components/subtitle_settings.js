@@ -17,6 +17,9 @@ const DEFAULT_SUBTITLE_SETTINGS = {
   outlineColor: '#000000',
   backgroundColor: '#000000',
   backgroundOpacity: 80, // percent
+  // Percent of the screen, from the original position
+  offsetX: 0, // positive is to the right
+  offsetY: 0, // positive is towards the middle: up from the bottom, or down from the top
 };
 
 const FONT_STACKS = {
@@ -60,6 +63,8 @@ function applySubtitleSettings(settings) {
     '--subaduba-font-weight': settings.bold ? 'bold' : 'inherit',
     '--subaduba-text-color': settings.textColor,
     '--subaduba-background': getBackgroundCss(settings),
+    '--subaduba-offset-x': settings.offsetX + 'vw',
+    '--subaduba-offset-y': settings.offsetY + 'vh',
   };
   for (const [name, value] of Object.entries(variables)) {
     document.documentElement.style.setProperty(name, value);

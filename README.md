@@ -11,6 +11,11 @@ Fork of [Subadub](https://github.com/rsimmons/subadub) Extension with extra feat
   - font (including Japanese Gothic/Mincho presets, or any font installed on your computer), size, color and bold
   - text outline thickness, corners (round or sharp), blur and color
   - background color and opacity
+  - position, as a horizontal and vertical shift. The vertical one is mirrored when you move the subtitles to the top.
+- Change the keys, in the **Keybinds** tab of the settings:
+  - show/hide subtitles (`H` by default, instead of `S`, which is also Netflix's key for skipping the intro)
+  - copy the current subtitles (`C` by default)
+  - move the subtitles to the top/bottom, and download the SRT file (not set by default)
 - The settings page has a preview, and changes show up right away in an open Netflix tab
 - With the default settings, the subtitles look the same as in the original Subadub
 
@@ -67,7 +72,11 @@ Reload any open Netflix tabs afterwards.
 
 ## Development
 
-The fork's code is kept in `dist/fork/`, so that updates from the original can be merged with few conflicts. Outside of that folder, only `dist/manifest.json`, this README and the archive scripts (moved to `scripts/`) differ from the original. `dist/fork/subtitle_style.css` overrides the styles set by the original `dist/page_script.js`.
+The fork's code is kept in `dist/fork/`, so that updates from the original can be merged with few conflicts. Outside of that folder, only `dist/manifest.json`, this README, the archive scripts (moved to `scripts/`) and the icons (replaced by `dist/fork/icon/`) differ from the original.
+
+- `dist/fork/popup.html` and `popup.js` are the settings page, and `content_script.js` applies the subtitle style on Netflix
+- `dist/fork/components/` has the rest of the JavaScript
+- `dist/fork/styles/` has the CSS. `subtitle_style.css` overrides the styles set by the original `dist/page_script.js`.
 
 To get updates from the original Subadub:
 
@@ -78,6 +87,8 @@ git merge upstream/master
 ```
 
 If `dist/manifest.json` conflicts, keep this fork's `name` and `gecko.id`. The ID has to differ from the original's, or Firefox will treat them as the same extension.
+
+If there's a conflict about an original icon (`icon.sketch` or `dist/icon*.png`), which this fork deleted, delete it again with `git rm <file>`.
 
 ## Process to Publish a New Version
 

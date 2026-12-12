@@ -34,8 +34,23 @@
     {
       "matches": ["https://www.netflix.com/*"],
       "run_at": "document_end",
-      "css": ["fork/subtitle_style.css"],
-      "js": ["fork/subtitle_outline.js", "fork/subtitle_settings.js", "fork/content_script.js"]
+      "css": ["fork/styles/subtitle_style.css"],
+      "js": [
+        "fork/components/subtitle_outline.js",
+        "fork/components/subtitle_settings.js",
+        "fork/content_script.js"
+      ]
+    },
+    {
+      "matches": ["https://www.netflix.com/*"],
+      "run_at": "document_start",
+      "js": ["fork/components/keybind_settings.js", "fork/components/keybinds.js"]
+    },
+    {
+      "matches": ["https://www.netflix.com/*"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "js": ["fork/components/original_keybinds.js"]
     }
   ],
   "web_accessible_resources": [

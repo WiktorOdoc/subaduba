@@ -1,68 +1,32 @@
-const form = document.getElementById('settings');
+// The parts of the settings page around the tabs' contents, which are in components/
 
-function showSettings(settings) {
-  for (const [name, value] of Object.entries(settings)) {
-    const input = form.elements[name];
-    if (!input) {
-      continue;
-    }
-    if (input.type === 'checkbox') {
-      input.checked = value;
-    } else {
-      input.value = value;
-    }
+const LAST_TAB_STORAGE_KEY = 'lastTab';
+const tabElems = [...document.querySelectorAll('[role="tab"]')];
+
+function selectTab(selectedElem) {
+  for (const tabElem of tabElems) {
+    const isSelected = tabElem === selectedElem;
+    tabElem.setAttribute('aria-selected', isSelected);
+    document.getElementById(tabElem.getAttribute('aria-controls')).hidden = !isSelected;
   }
-  updatePage(settings);
 }
 
-function readSettings() {
-  const settings = {};
-  for (const name of Object.keys(DEFAULT_SUBTITLE_SETTINGS)) {
-    const input = form.elements[name];
-    if (input.type === 'checkbox') {
-      settings[name] = input.checked;
-    } else if (input.type === 'range') {
-      settings[name] = input.valueAsNumber;
-    } else {
-      settings[name] = input.value;
-    }
-  }
-  return settings;
+for (const tabElem of tabElems) {
+  tabElem.addEventListener('click', () => {
+    selectTab(tabElem);
+    localStorage.setItem(LAST_TAB_STORAGE_KEY, tabElem.id);
+  });
 }
 
-function updatePage(settings) {
-  document.getElementById('custom-font-row').hidden = settings.fontFamily !== 'custom';
-  for (const output of form.querySelectorAll('output')) {
-    const name = output.dataset.for;
-    if (name === 'outlineWidth' || name === 'outlineBlur') {
-      output.textContent = settings[name] || 'Off';
-    } else {
-      output.textContent = settings[name] + '%';
-    }
-  }
-  applySubtitleSettings(settings);
-}
+// Open the last used tab, or the first one
+selectTab(tabElems.find(tabElem => tabElem.id === localStorage.getItem(LAST_TAB_STORAGE_KEY)) || tabElems[0]);
 
-form.addEventListener('input', () => {
-  const settings = readSettings();
-  updatePage(settings);
-  saveSubtitleSettings(settings);
-});
-
-form.addEventListener('submit', e => e.preventDefault());
-
-document.getElementById('reset').addEventListener('click', () => {
-  showSettings(DEFAULT_SUBTITLE_SETTINGS);
-  saveSubtitleSettings(DEFAULT_SUBTITLE_SETTINGS);
-});
-
-document.getElementById('open-tab').addEventListener('click', async () => {
+const openTabElem = document.getElementById('open-tab');
+openTabElem.addEventListener('click', async () => {
   await chrome.runtime.openOptionsPage();
   window.close();
 });
 
 if (chrome.extension.getViews?.({ type: 'popup' }).includes(window) === false) {
-  document.getElementById('open-tab').hidden = true; // already in a tab
+  openTabElem.hidden = true; // already in a browser tab
 }
-
-loadSubtitleSettings().then(showSettings);
