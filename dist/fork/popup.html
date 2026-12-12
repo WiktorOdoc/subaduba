@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subaduba settings</title>
+  <link rel="stylesheet" href="subtitle_style.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>Subtitle style</h1>
+
+  <div class="preview" aria-label="Preview">
+    <div id="subadub-custom-subs"><div>字幕 Subtitle</div></div>
+  </div>
+
+  <form id="settings">
+    <fieldset>
+      <legend>Text</legend>
+      <label class="row">
+        <span>Font</span>
+        <select name="fontFamily">
+          <option value="">Netflix default</option>
+          <option value="sans-serif">Sans-serif</option>
+          <option value="serif">Serif</option>
+          <option value="monospace">Monospace</option>
+          <option value="japanese-gothic">Japanese Gothic (ゴシック)</option>
+          <option value="japanese-mincho">Japanese Mincho (明朝)</option>
+          <option value="custom">Other installed font…</option>
+        </select>
+      </label>
+      <label class="row" id="custom-font-row" hidden>
+        <span>Font name</span>
+        <input type="text" name="customFont" placeholder="e.g. Klee One" spellcheck="false">
+      </label>
+      <label class="row">
+        <span>Size</span>
+        <input type="range" name="fontSize" min="50" max="250" step="5">
+        <output data-for="fontSize"></output>
+      </label>
+      <label class="row">
+        <span>Color</span>
+        <input type="color" name="textColor">
+      </label>
+      <label class="row">
+        <span>Bold</span>
+        <input type="checkbox" name="bold">
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Outline</legend>
+      <label class="row">
+        <span>Thickness</span>
+        <input type="range" name="outlineWidth" min="0" max="10" step="1">
+        <output data-for="outlineWidth"></output>
+      </label>
+      <label class="row">
+        <span>Corners</span>
+        <select name="outlineShape">
+          <option value="round">Round</option>
+          <option value="square">Sharp</option>
+        </select>
+      </label>
+      <label class="row">
+        <span>Blur</span>
+        <input type="range" name="outlineBlur" min="0" max="10" step="1">
+        <output data-for="outlineBlur"></output>
+      </label>
+      <label class="row">
+        <span>Color</span>
+        <input type="color" name="outlineColor">
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Background</legend>
+      <label class="row">
+        <span>Opacity</span>
+        <input type="range" name="backgroundOpacity" min="0" max="100" step="5">
+        <output data-for="backgroundOpacity"></output>
+      </label>
+      <label class="row">
+        <span>Color</span>
+        <input type="color" name="backgroundColor">
+      </label>
+    </fieldset>
+
+    <div class="actions">
+      <button type="button" id="reset">Reset to defaults</button>
+      <button type="button" id="open-tab">Open in a tab</button>
+    </div>
+  </form>
+
+  <!-- Only used in Firefox, see color_picker.js -->
+  <div id="color-picker" popover="manual">
+    <div id="color-area" tabindex="0" role="application" aria-label="Saturation and brightness, use the arrow keys">
+      <div id="color-marker"></div>
+    </div>
+    <input type="range" id="color-hue" min="0" max="359" aria-label="Hue">
+    <input type="text" id="color-hex" maxlength="7" spellcheck="false" aria-label="Hex color">
+  </div>
+
+  <script src="subtitle_outline.js"></script>
+  <script src="subtitle_settings.js"></script>
+  <script src="popup.js"></script>
+  <script src="color_picker.js"></script>
+</body>
+</html>

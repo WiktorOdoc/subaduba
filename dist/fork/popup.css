@@ -1,0 +1,133 @@
+:root {
+  color-scheme: light dark;
+  --subaduba-base-size: 20px; /* preview text size at 100% */
+}
+
+body {
+  box-sizing: border-box;
+  width: 340px;
+  margin: 0 auto;
+  padding: 14px;
+  font: 14px/1.4 system-ui, sans-serif;
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 90px;
+  overflow: hidden;
+  border-radius: 6px;
+  /* Light to dark, to show how readable the subtitles are on different scenes */
+  background: linear-gradient(100deg, #d9c9a3, #6f8f9c 50%, #1d2733);
+}
+
+/* Same layout as the inline styles in page_script.js */
+#subadub-custom-subs {
+  text-align: center;
+  line-height: normal;
+}
+
+#subadub-custom-subs > div {
+  width: fit-content;
+  padding: 0.2em 0.3em;
+  white-space: pre;
+}
+
+fieldset {
+  margin: 8px 0 0;
+  padding: 4px 10px;
+  border: 1px solid #8886;
+  border-radius: 6px;
+}
+
+legend {
+  padding: 0 4px;
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 25px;
+}
+
+.row > span {
+  flex: 0 0 76px;
+}
+
+.row select,
+.row input[type="text"],
+.row input[type="range"] {
+  flex: 1;
+  min-width: 0;
+}
+
+.row output {
+  flex: 0 0 42px;
+  text-align: right;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+#color-picker {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  width: 220px;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid #8888;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px #0006;
+}
+
+#color-area {
+  position: relative;
+  height: 120px;
+  overflow: hidden;
+  cursor: crosshair;
+  touch-action: none;
+  /* The hue is set as background-color by color_picker.js */
+  background-image: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent);
+}
+
+#color-marker {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #000;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+#color-hue {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  margin: 10px 0;
+  border-radius: 6px;
+  background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+}
+
+#color-hex {
+  box-sizing: border-box;
+  width: 100%;
+}
