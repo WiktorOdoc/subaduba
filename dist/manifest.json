@@ -44,13 +44,19 @@
     {
       "matches": ["https://www.netflix.com/*"],
       "run_at": "document_start",
-      "js": ["fork/components/keybind_settings.js", "fork/components/keybinds.js"]
+      "js": [
+        "fork/components/blacklist_settings.js",
+        "fork/components/blacklist.js",
+        "fork/components/keybind_settings.js",
+        "fork/components/keybinds.js",
+        "fork/components/original_language.js"
+      ]
     },
     {
       "matches": ["https://www.netflix.com/*"],
       "run_at": "document_start",
       "world": "MAIN",
-      "js": ["fork/components/original_keybinds.js"]
+      "js": ["fork/components/original_keybinds.js", "fork/components/netflix_info.js"]
     }
   ],
   "web_accessible_resources": [

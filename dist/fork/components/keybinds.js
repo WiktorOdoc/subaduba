@@ -11,6 +11,7 @@
     copySubs: copySubs,
     togglePosition: togglePosition,
     downloadSubs: () => clickButton(DOWNLOAD_BUTTON_ID),
+    blacklistShow: blacklistCurrentShow,
   };
 
   let keybinds = DEFAULT_KEYBINDS;
@@ -51,7 +52,7 @@
   // Runs before Netflix's own listeners, and hides the key from them if we use it
   window.addEventListener('keydown', e => {
     const pressed = keybindFromEvent(e);
-    if (!pressed || isTextField(e.target)) {
+    if (!pressed || blacklistState.isOff || isTextField(e.target)) {
       return;
     }
     const action = Object.keys(ACTIONS).find(name => isSameKeybind(keybinds[name], pressed));
@@ -66,8 +67,13 @@
   }, true);
 
   // Shows the keys on the buttons. page_script.js always writes "[S]" on the first one.
+  const LABELED_BUTTONS = {
+    toggleSubs: TOGGLE_BUTTON_ID,
+    downloadSubs: DOWNLOAD_BUTTON_ID,
+    blacklistShow: BLACKLIST_BUTTON_ID,
+  };
   function updateButtonLabels() {
-    for (const [id, action] of [[TOGGLE_BUTTON_ID, 'toggleSubs'], [DOWNLOAD_BUTTON_ID, 'downloadSubs']]) {
+    for (const [action, id] of Object.entries(LABELED_BUTTONS)) {
       const buttonElem = document.getElementById(id);
       if (!buttonElem) {
         continue;

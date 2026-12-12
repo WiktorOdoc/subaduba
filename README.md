@@ -16,6 +16,11 @@ Fork of [Subadub](https://github.com/rsimmons/subadub) Extension with extra feat
   - show/hide subtitles (`H` by default, instead of `S`, which is also Netflix's key for skipping the intro)
   - copy the current subtitles (`C` by default)
   - move the subtitles to the top/bottom, and download the SRT file (not set by default)
+  - blacklist the current show (`Ctrl+Shift+H` by default)
+- Blacklist shows or audio languages, to turn everything off while they're playing (subtitles, buttons and keys):
+  - for a show or movie, use the **Blacklist Show** button next to **Download SRT**. It applies to all episodes.
+  - for languages, and to remove something again, use the **Blacklist** tab of the settings
+- The subtitles in the show's original language are marked with a ★ at the top of the language list
 - The settings page has a preview, and changes show up right away in an open Netflix tab
 - With the default settings, the subtitles look the same as in the original Subadub
 

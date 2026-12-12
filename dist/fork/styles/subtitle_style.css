@@ -36,6 +36,12 @@
   min-width: 8em;
 }
 
+/* Set by components/blacklist.js */
+[data-subaduba-off] #subadub-subs-list,
+[data-subaduba-off] #subadub-custom-subs {
+  display: none !important;
+}
+
 /* Replaced by a checkbox on the settings page */
 #subadub-subs-position {
   display: none !important;

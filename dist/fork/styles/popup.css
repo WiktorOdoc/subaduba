@@ -21,7 +21,7 @@ header {
 
 [role="tab"] {
   margin-bottom: -1px; /* covers the header's line */
-  padding: 4px 10px 6px;
+  padding: 4px 7px 6px;
   border: none;
   border-bottom: 2px solid transparent;
   background: none;
@@ -144,6 +144,38 @@ legend {
 
 .recording {
   outline: 2px solid #d6124a;
+}
+
+#add-language {
+  width: 100%;
+  margin: 4px 0;
+}
+
+.blacklist {
+  max-height: 170px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.blacklist:empty::before {
+  content: attr(data-empty);
+  opacity: 0.8;
+}
+
+.blacklist li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+}
+
+.blacklist span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .hint {

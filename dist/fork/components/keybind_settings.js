@@ -9,6 +9,7 @@ const DEFAULT_KEYBINDS = {
   copySubs: { code: 'KeyC', label: 'C', ctrl: false, alt: false, shift: false, meta: false },
   togglePosition: null,
   downloadSubs: null,
+  blacklistShow: { code: 'KeyH', label: 'H', ctrl: true, alt: false, shift: true, meta: false },
 };
 
 const MODIFIER_KEYS = ['Control', 'Alt', 'AltGraph', 'Shift', 'Meta'];

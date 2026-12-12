@@ -12,6 +12,7 @@
     <div role="tablist" aria-label="Settings">
       <button type="button" role="tab" id="tab-subtitles" aria-controls="panel-subtitles">Subtitles</button>
       <button type="button" role="tab" id="tab-keybinds" aria-controls="panel-keybinds">Keybinds</button>
+      <button type="button" role="tab" id="tab-blacklist" aria-controls="panel-blacklist">Blacklist</button>
     </div>
     <button type="button" id="open-tab">Open in a tab</button>
   </header>
@@ -142,9 +143,27 @@
         <button type="button" class="record"></button>
         <button type="button" class="clear" title="Remove" aria-label="Remove key: Download SRT">✕</button>
       </div>
+      <div class="row" data-keybind="blacklistShow">
+        <span>Blacklist show</span>
+        <button type="button" class="record"></button>
+        <button type="button" class="clear" title="Remove" aria-label="Remove key: Blacklist show">✕</button>
+      </div>
     </fieldset>
     <p class="hint">Click a key to change it. If Netflix uses the same key, only Subaduba will react to it.</p>
     <button type="button" class="reset" id="reset-keybinds">Reset to defaults</button>
+  </div>
+
+  <div id="panel-blacklist" role="tabpanel" aria-labelledby="tab-blacklist" hidden>
+    <p class="hint">Subaduba is completely off, including its keys, while one of these is playing.</p>
+    <fieldset>
+      <legend>Shows</legend>
+      <ul class="blacklist" id="blacklisted-shows" data-empty="None. Add one with the Blacklist Show button on Netflix."></ul>
+    </fieldset>
+    <fieldset>
+      <legend>Audio languages</legend>
+      <select id="add-language" aria-label="Add a language"></select>
+      <ul class="blacklist" id="blacklisted-languages" data-empty="None"></ul>
+    </fieldset>
   </div>
 
   <!-- Only used in Firefox, see components/color_picker.js -->
@@ -162,6 +181,8 @@
   <script src="components/color_picker.js"></script>
   <script src="components/keybind_settings.js"></script>
   <script src="components/keybind_editor.js"></script>
+  <script src="components/blacklist_settings.js"></script>
+  <script src="components/blacklist_editor.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>
