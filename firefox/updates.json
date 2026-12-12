@@ -1,0 +1,12 @@
+{
+  "addons": {
+    "{bb489f19-a9d3-4469-a02d-0d249ae0f889}": {
+      "updates": [
+        {
+          "version": "0.2.0",
+          "update_link": "https://github.com/WiktorOdoc/subaduba/releases/download/v0.2.0/subaduba-0.2.0.xpi"
+        }
+      ]
+    }
+  }
+}

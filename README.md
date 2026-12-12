@@ -26,7 +26,7 @@ Fork of [Subadub](https://github.com/rsimmons/subadub) Extension with extra feat
 
 ## Installation 
 
-This fork isn't in the browser stores, so it has to be installed from source. First, get the code: either `git clone https://github.com/WiktorOdoc/subaduba`, or on GitHub click **Code > Download ZIP** and extract it.
+This fork isn't in the browser stores, so it has to be installed manually.
 
 If you have the original Subadub installed, disable it first. Otherwise both will run on Netflix at the same time and conflict.
 
@@ -34,9 +34,10 @@ After installing, reload any open Netflix tabs.
 
 ### Chrome (and Edge, Brave, etc.)
 
-1. Go to `chrome://extensions`
-2. Turn on **Developer mode**
-3. Click **Load unpacked** and select the `dist` folder
+1. Get the code: either `git clone https://github.com/WiktorOdoc/subaduba`, or on GitHub click **Code > Download ZIP** and extract it
+2. Go to `chrome://extensions`
+3. Turn on **Developer mode**
+4. Click **Load unpacked** and select the `dist` folder
 
 The extension stays installed after a restart, but it's loaded from that folder, so don't move or delete it.
 
@@ -44,32 +45,13 @@ If the Subaduba icon is always visible in the toolbar and you don't want that, r
 
 ### Firefox
 
-Regular Firefox only keeps extensions that are signed by Mozilla. Signing your own copy is free, and doesn't list it publicly in the store:
-
-1. In `dist/manifest.json`, change `gecko.id` to an ID of your own, such as `subaduba@your-name.example` (it doesn't have to be a real address). An ID belongs to the first account that uploads it, so skip this step only if you're the maintainer of this fork.
-2. Create `subadub.zip` (see [Creating the zip](#creating-the-zip))
-3. Log in to the [Firefox Add-on Developer Hub](https://addons.mozilla.org/en-US/developers/) with a Mozilla account, and click **Submit a New Add-on** (**Submit Your First Add-on** if you have none yet)
-4. Choose **On your own**, then upload `subadub.zip`. Warnings from the validation are fine, only errors block the upload.
-5. When asked about source code, answer **No**: the code isn't minified or generated
-6. Wait for the email saying that the add-on is signed. Then open it in **My Add-ons**, click **View All**, and download the `.xpi` file (right-click, **Save Link As...**).
-7. In Firefox, go to `about:addons`, click the gear icon, choose **Install Add-on From File...** and select the `.xpi` file
-
-The extension and its settings now stay after a restart.
-
-#### Trying it without signing
-
-Go to `about:debugging`, click **This Firefox**, then **Load Temporary Add-on**, and select `dist/manifest.json`. The extension and its settings are removed when Firefox restarts, so this is mostly useful for testing changes.
-
-Firefox Developer Edition, Nightly and ESR can also install the unsigned `subadub.zip` permanently (step 7), after setting `xpinstall.signatures.required` to `false` in `about:config`.
+1. Download the `.xpi` file from the [latest release](https://github.com/WiktorOdoc/subaduba/releases/latest)
+2. Go to `about:addons`, click the gear icon, choose **Install Add-on From File...** and select the file
 
 ### Updating
 
-First run `git pull`, or download the code again and replace the old folder. Then:
-
-- **Chrome**: click the reload button for Subaduba in `chrome://extensions`
-- **Firefox**: make sure `version` in `dist/manifest.json` is higher than in your last upload, and create a new `subadub.zip`. Upload it as a new version of your add-on in the Developer Hub, then install the new `.xpi` file over the old one. Your settings are kept.
-
-**Reload** any open Netflix tabs afterwards.
+- **Firefox**: updates are installed automatically. To get one sooner, go to `about:addons`, click the gear icon and choose **Check for Updates**.
+- **Chrome**: run `git pull`, or download the code again and replace the old folder. Then click the reload button for Subaduba in `chrome://extensions`, and **reload** any open Netflix tabs.
 
 ### Install the original version from the Chrome / Firefox stores
 - [Subadub for Google Chrome](https://chrome.google.com/webstore/detail/subadub/jamiekdimmhnnemaaimmdahnahfmfdfk)
@@ -77,7 +59,7 @@ First run `git pull`, or download the code again and replace the old folder. The
 
 ## Development
 
-The fork's code is kept in `dist/fork/`, so that updates from the original can be merged with few conflicts. Outside of that folder, only `dist/manifest.json`, this README, the archive scripts (moved to `scripts/`) and the icons (replaced by `dist/fork/icon/`) differ from the original.
+The fork's code is kept in `dist/fork/`, so that updates from the original can be merged with few conflicts. Outside of that folder, only `dist/manifest.json`, this README, the archive scripts (moved to `scripts/`), `firefox/updates.json` and the icons (replaced by `dist/fork/icon/`) differ from the original.
 
 - `dist/fork/popup.html` and `popup.js` are the settings page, and `content_script.js` applies the subtitle style on Netflix
 - `dist/fork/components/` has the rest of the JavaScript
@@ -91,22 +73,26 @@ git fetch upstream
 git merge upstream/master
 ```
 
-If `dist/manifest.json` conflicts, keep this fork's `name` and `gecko.id`. The ID has to differ from the original's, or Firefox will treat them as the same extension.
+If `dist/manifest.json` conflicts, keep this fork's `name`, `gecko.id` and `gecko.update_url`. The ID has to differ from the original's, or Firefox will treat them as the same extension.
 
 If there's a conflict about an original icon (`icon.sketch` or `dist/icon*.png`), which this fork deleted, delete it again with `git rm <file>`.
 
+To test changes in Firefox without signing, go to `about:debugging`, click **This Firefox**, then **Load Temporary Add-on**, and select `dist/manifest.json`. It's removed when Firefox restarts, along with its settings.
+
 ## Process to Publish a New Version
 
-- make changes, preferably in `dist/fork/`
-- bump version number in `dist/manifest.json`
-- (best to commit+push these changes, but not required)
-- create `subadub.zip` (see below)
-- for a signed Firefox version without a store listing, follow the [Firefox installation steps](#firefox)
-- for a store release, upload `subadub.zip` to the [Chrome Web Store](https://chrome.google.com/webstore/developer/dashboard) and the [Firefox Add-on Developer Hub](https://addons.mozilla.org/en-US/developers/). This fork isn't published there yet, so the first upload has to be submitted as a new extension.
+1. Make changes, preferably in `dist/fork/`
+2. Bump the version number in `dist/manifest.json`, then commit and push
+3. Create `subadub.zip`: on Windows, run `scripts\archive.bat` (or double-click it). On macOS/Linux, run `./scripts/archive.sh` (needs `zip`).
+4. Get it signed by Mozilla, which regular Firefox requires. This is free, and doesn't list it in the store.
+   - Log in to the [Firefox Add-on Developer Hub](https://addons.mozilla.org/en-US/developers/). For the first version, click **Submit a New Add-on** and choose **On your own**. After that, upload a new version of the existing add-on.
+   - Upload `subadub.zip`. Warnings from the validation are fine, only errors block the upload.
+   - When asked about source code, answer **No**: the code isn't minified or generated
+   - Wait for the email saying that it's signed, then download the `.xpi` file from **My Add-ons > View All**
+5. Rename the file to `subaduba-<version>.xpi`, e.g. `subaduba-0.2.0.xpi`
+6. On GitHub, create a release with the tag `v<version>`, e.g. `v0.2.0`, and attach the `.xpi` file
+7. Change the version in `firefox/updates.json`, **in all three places**, then commit and push. This is what makes Firefox install the update, so do it last, when the download link works.
 
-### Creating the zip
+Firefox looks for `firefox/updates.json` on the `master` branch, at the address in `gecko.update_url`. Don't move or rename it, or installed copies stop getting updates.
 
-Run the script for your system. It creates `subadub.zip` in the repository folder.
-
-- Windows: `scripts\archive.bat` (or double-click it)
-- macOS/Linux: `./scripts/archive.sh` (needs `zip`)
+To sign your own fork of this, change `gecko.id` and `gecko.update_url` in `dist/manifest.json` and the ID and link in `firefox/updates.json` first. An ID belongs to the first account that uploads it.

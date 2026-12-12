@@ -6,6 +6,7 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "{bb489f19-a9d3-4469-a02d-0d249ae0f889}",
+      "update_url": "https://raw.githubusercontent.com/WiktorOdoc/subaduba/master/firefox/updates.json",
       "data_collection_permissions": {
         "required": ["none"]
       }
