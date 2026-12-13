@@ -1,0 +1,5 @@
+dist/** -linguist-vendored
+
+# The scripts only run reliably with their own line endings
+scripts/*.sh text eol=lf
+scripts/*.bat text eol=crlf

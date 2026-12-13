@@ -2,6 +2,6 @@
 set -e
 
 cd "$(dirname "$0")/.."
-rm subadub.zip || true
+rm subaduba.zip || true
 cd dist
-zip -r ../subadub.zip .
+zip -r ../subaduba.zip .
